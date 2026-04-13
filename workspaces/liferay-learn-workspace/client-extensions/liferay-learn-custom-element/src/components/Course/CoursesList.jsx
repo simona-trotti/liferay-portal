@@ -1,65 +1,60 @@
-/**
- * SPDX-FileCopyrightText: (c) 2000 Liferay, Inc. https://liferay.com
- * SPDX-License-Identifier: LGPL-2.1-or-later OR LicenseRef-Liferay-DXP-EULA-2.0.0-2023-06
- */
+import ClayLayout from "@clayui/layout";
+import { useEffect, useState } from "react";
+import "../../index.scss";
+import { getCoursesAndFirstLessons } from "../../services/course";
+import { RELATIONSHIP, RELATIONSHIP_NAME, OBJECT_ENTRY_URL_SEPARATOR } from "../../utils/constants";
+import SectionCard from "../Common/SectionCard";
 
-import '../../index.scss';
-
-import ClayLayout from '@clayui/layout';
-import React, {useEffect, useState} from 'react';
-
-import {getCoursesAndFirstLessons} from '../../services/course';
-import SectionCard from '../Common/SectionCard';
-
-const CoursesList = () => {
+const CoursesList = ({ type }) => {
 	const [courses, setCourses] = useState(null);
 
 	useEffect(() => {
-		async () => {
-			const response = await getCoursesAndFirstLessons();
+		const fetchCourses = async () => {
+			const data = await getCoursesAndFirstLessons();
 
-			setCourses(
-				response
-					.filter(
-						(course) => course.lesson && course.r_module_c_course
-					)
-					.sort(
-						(a, b) =>
-							a.r_module_c_course.position -
-							b.r_module_c_course.position
-					)
-					.slice(0, 3)
+			const moduleCourse = RELATIONSHIP_NAME.COURSES_IN_MODULES;
+
+			const baseFilter = (course) =>
+				course[RELATIONSHIP.MODULES_TO_LESSONS] && course[moduleCourse];
+	
+			const audienceFilter = (course) =>
+				course[moduleCourse].audience?.some((a) => a.key === type);
+	
+			const filteredCourses =
+				type === "sales"
+					? data.filter((course) => baseFilter(course) && audienceFilter(course))
+					: data.filter(baseFilter);
+	
+			const sortedCourses = filteredCourses.sort(
+				(a, b) =>
+					a[moduleCourse].position - b[moduleCourse].position
 			);
+	
+			setCourses(sortedCourses.slice(0, 3));
 		};
-
-	}, []);
+	
+		fetchCourses();
+	}, [type]);
 
 	return (
 		<ClayLayout.ContainerFluid view>
-			<ClayLayout.Row justify="start">
-				{courses && !!courses.length && (
+			<ClayLayout.Row justify="start" className="flex-column-custom">
+				{courses && courses.length > 0 && (
 					<>
 						{courses.map((course, index) => {
+							const moduleCourse = course[RELATIONSHIP_NAME.COURSES_IN_MODULES];
+	
 							return (
 								<SectionCard
-									description={
-										!course.r_module_c_course.description
-											? ''
-											: course.r_module_c_course
-													.description
-									}
-									expertise={
-										course.r_module_c_course.level.name
-									}
+									description={!moduleCourse.description ? "" : moduleCourse.description}
+									duration={moduleCourse.durationMinutes}
+									expertise={moduleCourse.expertiseLevel.name}
 									index={index}
-									key={course.r_module_c_course.id}
-									link={`/course/${course.lesson[0].id}`}
-									personas={course.r_module_c_course.audience}
-									title={
-										!course.r_module_c_course.title
-											? ''
-											: course.r_module_c_course.title
-									}
+									key={moduleCourse.id}
+									link={`/${OBJECT_ENTRY_URL_SEPARATOR.LESSON}/${course[RELATIONSHIP.MODULES_TO_LESSONS][0].id}`}
+									personas={moduleCourse.audience}
+									title={!moduleCourse.title ? "" : moduleCourse.title}
+									type={type}
 								/>
 							);
 						})}
