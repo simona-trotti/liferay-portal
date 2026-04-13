@@ -1,25 +1,158 @@
-.section-card-container {
-	background-color: var(--color-brand-primary-lighten-6, #fbfcfe);
-	border: 1px solid var(--color-brand-primary-lighten-5, #e7efff);
-	border-radius: var(--border-radius-lg, 1rem);
-	font-size: var(--text-paragraph-sm-font-size, 0.8125rem);
-	height: 100%;
-	line-height: var(--text-paragraph-sm-line-height, 1.25rem);
-	min-height: 340px;
-	padding: var(--spacer-5, 3rem) var(--spacer-4, 1.5rem)
-		var(--spacer-4, 1.5rem);
-	width: 100%;
+.card-tag {
+  align-items: center;
+  background-color: #E6EBF5;
+  border-radius: 4px;
+  display: flex;
+  gap: 4px;
+  padding: 0.25rem 0.5rem;
 
-	&:hover {
-		background: var(--color-action-primary-hover-10, #edf3fe);
-		border-color: var(--color-action-primary-hover, #0053f0);
-		cursor: pointer;
-	}
+  .sales-courses-card-duration-icon {
+      display: flex;
+      &::before {
+          background-image: url("data:image/svg+xml,%3Csvg width='17' height='16' viewBox='0 0 17 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.7'%3E%3Cmask id='mask0_1194_5296' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='0' y='0' width='17' height='16'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14.3223 2.34375C12.8125 0.831299 10.8037 0 8.66602 0C6.52832 0 4.51953 0.831299 3.00977 2.34375C1.49707 3.85315 0.666016 5.86255 0.666016 8C0.666016 10.1375 1.49707 12.1469 3.00977 13.6562C4.52246 15.1687 6.52832 16 8.66602 16C10.8037 16 12.8125 15.1687 14.3223 13.6562C15.835 12.1438 16.666 10.1375 16.666 8C16.666 5.86255 15.835 3.85315 14.3223 2.34375ZM8.66602 14C5.35645 14 2.66602 11.3093 2.66602 8C2.66602 4.69067 5.35645 2 8.66602 2C11.9756 2 14.666 4.69067 14.666 8C14.666 11.3093 11.9756 14 8.66602 14ZM6.66602 11C6.53809 11 6.40918 10.95 6.3125 10.8531C6.11621 10.6594 6.11621 10.3406 6.3125 10.1469L7.8125 8.64685C7.71875 8.44995 7.66602 8.2312 7.66602 8C7.66602 7.34692 8.08496 6.79065 8.66602 6.58435V3.5C8.66602 3.22498 8.89062 3 9.16602 3C9.44043 3 9.66602 3.22498 9.66602 3.5V6.58435C10.2471 6.79065 10.666 7.34692 10.666 8C10.666 8.82812 9.99414 9.5 9.16602 9.5C8.93457 9.5 8.71582 9.4469 8.51855 9.35315L7.01855 10.8531C6.92188 10.95 6.79395 11 6.66602 11Z' fill='%236B6C7E'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_1194_5296)'%3E%3Crect x='0.666016' width='16' height='16' fill='%231C3667'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A");
+          background-repeat: no-repeat;
+          content: '';
+          display: inline-block;
+          height: 1rem;
+          width: 1rem;
+      }
+  }
+
+  p {
+    margin: auto;
+  }
 }
 
+.card-tags-container {
+  gap: 10px;
+}
+
+.card-tag__persona {
+  p {
+    display: flex;
+    &::before {
+      background-image: url("data:image/svg+xml,%3Csvg width='17' height='16' viewBox='0 0 17 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.7'%3E%3Cmask id='mask0_1194_5305' style='mask-type:alpha' maskUnits='userSpaceOnUse' x='2' y='0' width='13' height='16'%3E%3Cpath d='M2.66602 12.4404C2.66602 6.25293 14.666 6.31543 14.666 12.4404C14.6658 15.9403 2.66623 15.9403 2.66602 12.4404ZM8.66602 0.94043C10.3229 0.94043 11.666 2.28358 11.666 3.94043C11.666 5.59728 10.3229 6.94043 8.66602 6.94043C7.00916 6.94043 5.66602 5.59728 5.66602 3.94043C5.66602 2.28358 7.00916 0.94043 8.66602 0.94043Z' fill='%236B6C7E'/%3E%3C/mask%3E%3Cg mask='url(%23mask0_1194_5305)'%3E%3Crect x='0.666016' width='16' height='16' fill='%231C3667'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A");
+      background-repeat: no-repeat;
+      content: '';
+      display: inline-block;
+      height: 1rem;
+      width: 1rem;
+    }
+  }
+}
+
+.sales-courses-card-tag__expertise-beginner {
+  display: flex;
+  &::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='17' height='16' viewBox='0 0 17 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.7'%3E%3Crect x='0.666016' y='7.99805' width='4' height='6' rx='1' fill='%231C3667'/%3E%3Crect opacity='0.5' x='6.66602' y='4.99805' width='4' height='9' rx='1' fill='%231C3667'/%3E%3Crect opacity='0.5' x='12.666' y='1.99805' width='4' height='12' rx='1' fill='%231C3667'/%3E%3C/g%3E%3C/svg%3E%0A");
+    background-repeat: no-repeat;
+    content: '';
+    display: inline-block;
+    height: 1rem;
+    width: 1rem;
+  }
+}
+
+.sales-courses-card-tag__expertise-expert {
+  display: flex;
+  &::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='17' height='16' viewBox='0 0 17 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.7'%3E%3Crect x='0.666016' y='7.99805' width='4' height='6' rx='1' fill='%231C3667'/%3E%3Crect x='6.66602' y='4.99805' width='4' height='9' rx='1' fill='%231C3667'/%3E%3Crect x='12.666' y='1.99805' width='4' height='12' rx='1' fill='%231C3667'/%3E%3C/g%3E%3C/svg%3E%0A");
+    background-repeat: no-repeat;
+    content: '';
+    display: inline-block;
+    height: 1rem;
+    width: 1rem;
+  }
+}
+
+.sales-courses-card-tag__expertise-intermediate {
+  display: flex;
+  &::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='17' height='16' viewBox='0 0 17 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.7'%3E%3Crect x='0.666016' y='7.99805' width='4' height='6' rx='1' fill='%231C3667'/%3E%3Crect x='6.66602' y='4.99805' width='4' height='9' rx='1' fill='%231C3667'/%3E%3Crect opacity='0.5' x='12.666' y='1.99805' width='4' height='12' rx='1' fill='%231C3667'/%3E%3C/g%3E%3C/svg%3E%0A");
+    background-repeat: no-repeat;
+    content: '';
+    display: inline-block;
+    height: 1rem;
+    width: 1rem;
+  }
+}
+
+.section-card-container {
+  background-color: var(--color-brand-primary-lighten-6, #fbfcfe);
+  border: 1px solid var(--color-brand-primary-lighten-5, #e7efff);
+  border-radius: var(--border-radius-lg, 16px);
+  font-size: var(--text-paragraph-sm-font-size, 0.8125rem);
+  height: 100%;
+  line-height: var(--text-paragraph-sm-line-height, 20px);
+  padding: var(--spacer-5, 3rem) var(--spacer-4, 1.5rem) var(--spacer-4, 1.5rem);
+  width: 100%;
+  min-height: 20rem;
+
+  &:hover {
+    background: var(--color-action-primary-hover-10, #edf3fe);
+    border-color: var(--color-action-primary-hover, #0053f0);
+    cursor: pointer;
+  }
+
+  h4 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.8rem;
+  }
+
+  &-sales {
+    min-height: 14rem;
+  }
+}
+
+
 .section-card-link,
-.section-link:hover {
-	color: inherit;
-	text-decoration: none;
-	width: 100%;
+.section-card-link:hover {
+  color: inherit;
+  text-decoration: none;
+  width: 100%;
+}
+
+.section-card-tag-course {
+  align-items: center;
+  background-color: var(--color-action-primary-default, #0b5fff);
+  border-radius: 999px;
+  color: var(--color-neutral-0, #fff);
+  display: flex;
+  font-size: 1rem;
+  font-weight: 600;
+  gap: .5rem;
+  height: 40px;
+  justify-content: center;
+  line-height: var(--text-paragraph-line-height);
+  margin-left: var(--spacer-4, 1.5rem);
+  padding: .375rem 1.25rem .375rem .75rem;
+  position: absolute;
+  top: -20px;
+
+  span {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+
+    &::before {
+      background-image: url("data:image/svg+xml,%3Csvg width='29' height='28' viewBox='0 0 29 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.91797 1.75V26.25' stroke='white' stroke-width='1.55556'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M14.334 1.16699H6.16732C4.87865 1.16699 3.83398 2.21166 3.83398 3.50033V24.5003C3.83398 25.789 4.87865 26.8337 6.16732 26.8337H22.5007C23.7893 26.8337 24.834 25.789 24.834 24.5003V3.50033C24.834 2.21166 23.7893 1.16699 22.5007 1.16699V2.33366C23.145 2.33366 23.6673 2.85599 23.6673 3.50033V24.5003C23.6673 25.1447 23.145 25.667 22.5007 25.667H6.16732C5.52299 25.667 5.00065 25.1447 5.00065 24.5003V3.50033C5.00065 2.85599 5.52299 2.33366 6.16732 2.33366H14.334V1.16699ZM21.9173 2.33366H14.9173V1.16699H21.9173V2.33366Z' fill='white'/%3E%3Cpath d='M14.918 0.583008V18.6663L18.418 16.9163L21.918 18.6663V1.16634C21.918 0.844178 21.6568 0.583008 21.3346 0.583008H14.918Z' fill='white'/%3E%3C/svg%3E%0A");
+      content: '';
+      display: inline-block;
+      height: 1.75rem;
+      width: 1.75rem;
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .flex-column-custom, .justify-content-start {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+
+    div {
+      max-width: 100%;
+    }
+  }
 }
